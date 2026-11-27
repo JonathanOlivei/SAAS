@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { LogIn, Menu } from "lucide-react";
+import { useSession } from "next-auth/react";
+import { handleRegister } from "../_actions/login";
 
 import {
   Sheet,
@@ -12,13 +14,19 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { Button } from "../../../components/ui/button";
+import { log } from "console";
 
 const navItems = [{ href: "#profissionais", label: "Profissionais" }];
 
 export function Header() {
+  const { data: session, status } = useSession();
   const [isOpen, setIsOpen] = useState(false);
 
-  const session = null;
+  const navItems = [{ href: "#profissionais", label: "Profissionais" }];
+
+  async function handleLogin() {
+    await handleRegister("github");
+  }
 
   function NavLinks() {
     return (
@@ -34,15 +42,17 @@ export function Header() {
           </Link>
         ))}
 
-        {session ? (
+        {status === "loading" ? (
+          <></>
+        ) : session ? (
           <Link
             href="/dashboard"
-            className="flex-items-center justify-center gap-2"
+            className="flex-items-center justify-center gap-2 bg-zinc-900 text-white py-1 rounded-md px-4"
           >
             Acessar Clinica
           </Link>
         ) : (
-          <Button>
+          <Button onClick={handleLogin}>
             <LogIn />
             Fazer Login
           </Button>

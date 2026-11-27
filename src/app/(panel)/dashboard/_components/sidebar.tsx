@@ -165,6 +165,8 @@ export function SidebarDashboard({ children }: { children: React.ReactNode }) {
                     variant="outline"
                     size="icon"
                     aria-label="Abrir menu"
+                    className="md:hidden"
+                    onClick={() => setIsCollapsed(false)}
                   />
                 }
               >
